@@ -1,0 +1,304 @@
+/* Image Optimization System */
+
+/* Responsive Image Base Styles */
+.responsive-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.responsive-image__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+/* Lazy Loading States */
+.responsive-image__img.lazy {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+.responsive-image__img.lazy-loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Skeleton Loading Placeholder */
+.image-skeleton {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-200) 25%,
+    var(--color-neutral-100) 50%,
+    var(--color-neutral-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--radius-lg);
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.image-skeleton::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: var(--color-neutral-300);
+  border-radius: var(--radius);
+  opacity: 0.6;
+}
+
+/* Dark mode skeleton */
+.dark .image-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-700) 25%,
+    var(--color-neutral-600) 50%,
+    var(--color-neutral-700) 75%
+  );
+  background-size: 200% 100%;
+}
+
+.dark .image-skeleton::before {
+  background: var(--color-neutral-500);
+}
+
+/* Image Aspect Ratios */
+.image-aspect-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.image-aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.image-aspect-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.image-aspect-3-2 {
+  aspect-ratio: 3 / 2;
+}
+
+/* Image Object Fit Utilities */
+.image-cover {
+  object-fit: cover;
+  object-position: center;
+}
+
+.image-contain {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Enhanced Article Card Image */
+.article-card__image {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.article-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-normal);
+}
+
+.article-card:hover .article-card__img {
+  transform: scale(1.05);
+}
+
+/* Image Loading Error State */
+.image-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-500);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-lg);
+  min-height: 200px;
+}
+
+.dark .image-error {
+  background: var(--color-neutral-800);
+  color: var(--color-neutral-400);
+}
+
+/* WebP Support Detection */
+.no-webp .webp-image {
+  display: none;
+}
+
+.webp .fallback-image {
+  display: none;
+}
+
+/* Image Optimization Utilities */
+.image-optimized {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Blur-up technique for progressive loading */
+.image-blur-up {
+  filter: blur(5px);
+  transition: filter var(--transition-slow);
+}
+
+.image-blur-up.loaded {
+  filter: blur(0);
+}
+
+/* Featured Image Styles */
+.featured-image {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+}
+
+.featured-image__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero Image Styles */
+.hero-image {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+@media (min-width: 768px) {
+  .hero-image {
+    height: 500px;
+  }
+}
+
+.hero-image__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Thumbnail Image Styles */
+.thumbnail-image {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.thumbnail-image__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Image Gallery Styles */
+.image-gallery {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.image-gallery__item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.image-gallery__item:hover {
+  transform: scale(1.02);
+}
+
+.image-gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Responsive Image Breakpoints */
+@media (max-width: 640px) {
+  .responsive-image--mobile {
+    max-width: 100vw;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .responsive-image--tablet {
+    max-width: 50vw;
+  }
+}
+
+@media (min-width: 1025px) {
+  .responsive-image--desktop {
+    max-width: 33vw;
+  }
+}
+
+/* Print Styles for Images */
+@media print {
+  .responsive-image__img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid;
+  }
+  
+  .image-skeleton {
+    display: none;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .responsive-image__img,
+  .article-card__img,
+  .image-gallery__item {
+    transition: none;
+  }
+  
+  .image-skeleton {
+    animation: none;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .image-skeleton {
+    background: #000;
+  }
+  
+  .image-skeleton::before {
+    background: #fff;
+  }
+}

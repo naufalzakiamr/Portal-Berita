@@ -1,0 +1,506 @@
+/* Critical CSS - Above the fold content */
+/* This file contains only the essential styles needed for above-the-fold content */
+
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  line-height: 1.5;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #ffffff; /* Pure white for maximum contrast */
+  color: #111827; /* High contrast black */
+  font-size: 16px; /* Ensure minimum 16px */
+  line-height: 1.6; /* Optimal line height for readability */
+  font-weight: 400;
+  min-height: 100vh;
+}
+
+/* Critical color variables */
+:root {
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-secondary-500: #f97316;
+  --color-secondary-600: #ea580c;
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --transition-fast: 150ms ease;
+}
+
+/* Skip links - critical for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-primary-600);
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Header critical styles */
+header {
+  background: white;
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+/* Top bar critical styles */
+.bg-gradient-to-r {
+  background: linear-gradient(90deg, #0c1e3e 0%, #1e3a5f 50%, #0c1e3e 100%);
+}
+
+.text-white {
+  color: white;
+}
+
+.py-3 {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Container critical styles */
+.container-enhanced {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .container-enhanced {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-enhanced {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+/* Header layout critical styles */
+.header-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.space-x-6 > * + * {
+  margin-left: 1.5rem;
+}
+
+.space-x-4 > * + * {
+  margin-left: var(--space-4);
+}
+
+.space-x-2 > * + * {
+  margin-left: var(--space-2);
+}
+
+/* Logo critical styles */
+.mobile-logo-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(135deg, #0c1e3e 0%, #2563eb 50%, #1e3a5f 100%);
+  border-radius: var(--radius-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-3);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+@media (min-width: 768px) {
+  .mobile-logo-icon {
+    width: 4rem;
+    height: 4rem;
+    margin-right: var(--space-4);
+  }
+}
+
+.mobile-logo-text {
+  font-size: 1.25rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #0c1e3e 0%, #2563eb 50%, #f97316 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@media (min-width: 768px) {
+  .mobile-logo-text {
+    font-size: 2.25rem;
+  }
+}
+
+/* Mobile menu button critical styles */
+.mobile-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(135deg, #0c1e3e, #2563eb);
+  border: none;
+  border-radius: var(--radius-lg);
+  color: white;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-button {
+    display: none;
+  }
+}
+
+.mobile-menu-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Navigation critical styles */
+nav {
+  background: linear-gradient(90deg, #0c1e3e 0%, #1e3a5f 50%, #0c1e3e 100%);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  border-top: 2px solid #f97316;
+}
+
+/* Hide non-critical elements initially */
+.mobile-hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-hidden {
+    display: block;
+  }
+}
+
+.mobile-only {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none;
+  }
+}
+
+/* Critical typography */
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+}
+
+.text-4xl {
+  font-size: 2.25rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-black {
+  font-weight: 900;
+}
+
+/* Critical spacing */
+.mb-6 {
+  margin-bottom: var(--space-6);
+}
+
+.mr-3 {
+  margin-right: var(--space-3);
+}
+
+.mr-4 {
+  margin-right: var(--space-4);
+}
+
+/* Critical positioning */
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+/* Critical colors */
+.bg-white {
+  background-color: white;
+}
+
+.text-orange-100 {
+  color: #ffedd5;
+}
+
+.text-orange-300 {
+  color: #fdba74;
+}
+
+.text-blue-100 {
+  color: #dbeafe;
+}
+
+.text-emerald-100 {
+  color: #d1fae5;
+}
+
+.text-red-200 {
+  color: #fecaca;
+}
+
+/* Critical rounded corners */
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.rounded-2xl {
+  border-radius: var(--radius-2xl);
+}
+
+/* Critical gradients */
+.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+
+.from-orange-400 {
+  --tw-gradient-from: #fb923c;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(251 146 60 / 0));
+}
+
+.to-red-500 {
+  --tw-gradient-to: #ef4444;
+}
+
+.from-emerald-400 {
+  --tw-gradient-from: #34d399;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(52 211 153 / 0));
+}
+
+.to-emerald-600 {
+  --tw-gradient-to: #059669;
+}
+
+/* Critical animations */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+/* Critical transitions */
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-200 {
+  transition-duration: 200ms;
+}
+
+/* Critical hover states */
+.hover\:text-orange-300:hover {
+  color: #fdba74;
+}
+
+.hover\:from-orange-600:hover {
+  --tw-gradient-from: #ea580c;
+}
+
+.hover\:to-red-600:hover {
+  --tw-gradient-to: #dc2626;
+}
+
+/* Critical focus states */
+.focus\:ring-4:focus {
+  box-shadow: 0 0 0 4px rgb(59 130 246 / 0.3);
+}
+
+.focus\:border-blue-400:focus {
+  border-color: #60a5fa;
+}
+
+/* Critical responsive utilities */
+@media (max-width: 767px) {
+  .mobile-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:header-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .md\:py-6 {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+  
+  .md\:flex {
+    display: flex;
+  }
+  
+  .md\:items-center {
+    align-items: center;
+  }
+  
+  .md\:w-16 {
+    width: 4rem;
+  }
+  
+  .md\:h-16 {
+    height: 4rem;
+  }
+  
+  .md\:w-8 {
+    width: 2rem;
+  }
+  
+  .md\:h-8 {
+    height: 2rem;
+  }
+  
+  .md\:text-4xl {
+    font-size: 2.25rem;
+  }
+  
+  .md\:text-sm {
+    font-size: 0.875rem;
+  }
+  
+  .md\:block {
+    display: block;
+  }
+  
+  .md\:hidden {
+    display: none;
+  }
+  
+  .md\:flex-1 {
+    flex: 1 1 0%;
+  }
+  
+  .md\:max-w-lg {
+    max-width: 32rem;
+  }
+  
+  .md\:mx-8 {
+    margin-left: var(--space-8);
+    margin-right: var(--space-8);
+  }
+}
+
+/* Critical loading states */
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Critical dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: #111827;
+    --color-bg-secondary: #1f2937;
+    --color-text-primary: #f3f4f6;
+    --color-text-secondary: #d1d5db;
+    --color-border: #374151;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 50%, #374151 100%);
+    color: var(--color-text-primary);
+  }
+}

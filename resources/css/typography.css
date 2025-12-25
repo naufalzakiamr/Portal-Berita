@@ -1,0 +1,516 @@
+/* Enhanced Typography System */
+/* Optimized typography for better reading experience and consistent hierarchy */
+
+/* === FONT LOADING OPTIMIZATION === */
+
+/* Font display optimization for better loading performance */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.bunny.net/inter/files/inter-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('https://fonts.bunny.net/inter/files/inter-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://fonts.bunny.net/inter/files/inter-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Merriweather';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.bunny.net/merriweather/files/merriweather-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* === ENHANCED TYPOGRAPHY SCALE === */
+
+:root {
+  /* Enhanced font families with better fallbacks */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Merriweather', Georgia, 'Times New Roman', Times, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+  /* Optimized typography scale with better line heights */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  --text-6xl: 3.75rem;     /* 60px */
+  --text-7xl: 4.5rem;      /* 72px */
+  --text-8xl: 6rem;        /* 96px */
+
+  /* Optimized line heights for better readability */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* Reading-optimized line heights */
+  --leading-reading: 1.7;     /* Optimal for long-form content */
+  --leading-heading: 1.2;     /* Tight for headings */
+  --leading-ui: 1.4;          /* UI elements */
+
+  /* Letter spacing for better readability */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+
+  /* Font weights */
+  --font-thin: 100;
+  --font-extralight: 200;
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  --font-black: 900;
+}
+
+/* === BASE TYPOGRAPHY IMPROVEMENTS === */
+
+/* Enhanced font rendering */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* Improved body typography */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  font-weight: var(--font-normal);
+  color: var(--ds-text-primary);
+  letter-spacing: var(--tracking-normal);
+}
+
+/* === CONSISTENT HEADING HIERARCHY === */
+
+/* Base heading styles with consistent hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-heading);
+  color: var(--ds-text-primary);
+  margin-top: 0;
+  margin-bottom: var(--ds-space-4);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+/* Specific heading sizes with optimal spacing */
+h1 {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-extrabold);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--ds-space-6);
+  letter-spacing: var(--tracking-tighter);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--ds-space-5);
+}
+
+h3 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--ds-space-4);
+}
+
+h4 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--ds-space-3);
+}
+
+h5 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--ds-space-3);
+}
+
+h6 {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--ds-space-2);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* Responsive heading adjustments */
+@media (max-width: 640px) {
+  h1 {
+    font-size: var(--text-3xl);
+  }
+  
+  h2 {
+    font-size: var(--text-2xl);
+  }
+  
+  h3 {
+    font-size: var(--text-xl);
+  }
+}
+
+/* === READING EXPERIENCE OPTIMIZATION === */
+
+/* Enhanced prose styles for article content */
+.prose {
+  max-width: 65ch;
+  color: var(--ds-text-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-reading);
+}
+
+.prose p {
+  margin-bottom: var(--ds-space-6);
+  text-align: justify;
+  hyphens: auto;
+  word-break: break-word;
+}
+
+.prose p:first-child {
+  font-size: var(--text-xl);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-relaxed);
+  color: var(--ds-text-secondary);
+}
+
+/* Enhanced list styling in prose */
+.prose ul, .prose ol {
+  margin-bottom: var(--ds-space-6);
+  padding-left: var(--ds-space-6);
+}
+
+.prose li {
+  margin-bottom: var(--ds-space-2);
+  line-height: var(--leading-relaxed);
+}
+
+.prose li::marker {
+  color: var(--ds-color-primary-600);
+  font-weight: var(--font-semibold);
+}
+
+/* Enhanced blockquote styling */
+.prose blockquote {
+  border-left: 4px solid var(--ds-color-primary-500);
+  padding-left: var(--ds-space-6);
+  margin: var(--ds-space-8) 0;
+  font-style: italic;
+  font-size: var(--text-xl);
+  line-height: var(--leading-relaxed);
+  color: var(--ds-text-secondary);
+  background: var(--ds-bg-accent);
+  padding: var(--ds-space-6);
+  border-radius: var(--ds-radius-lg);
+}
+
+.prose blockquote p {
+  margin-bottom: var(--ds-space-4);
+}
+
+.prose blockquote cite {
+  font-style: normal;
+  font-weight: var(--font-semibold);
+  color: var(--ds-text-primary);
+  font-size: var(--text-base);
+}
+
+/* Enhanced code styling */
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--ds-bg-muted);
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-radius: var(--ds-radius);
+  color: var(--ds-color-primary-700);
+  font-weight: var(--font-medium);
+}
+
+.prose pre {
+  background: var(--ds-color-neutral-900);
+  color: var(--ds-color-neutral-100);
+  padding: var(--ds-space-6);
+  border-radius: var(--ds-radius-lg);
+  overflow-x: auto;
+  margin: var(--ds-space-8) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* === RESPONSIVE TYPOGRAPHY UTILITIES === */
+
+/* Responsive text sizes */
+.text-responsive-xs {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+@media (min-width: 640px) {
+  .text-responsive-xs {
+    font-size: var(--text-sm);
+  }
+}
+
+.text-responsive-sm {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+@media (min-width: 640px) {
+  .text-responsive-sm {
+    font-size: var(--text-base);
+  }
+}
+
+.text-responsive-base {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
+@media (min-width: 640px) {
+  .text-responsive-base {
+    font-size: var(--text-lg);
+  }
+}
+
+.text-responsive-lg {
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+}
+
+@media (min-width: 640px) {
+  .text-responsive-lg {
+    font-size: var(--text-xl);
+  }
+}
+
+.text-responsive-xl {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+@media (min-width: 640px) {
+  .text-responsive-xl {
+    font-size: var(--text-2xl);
+  }
+}
+
+.text-responsive-2xl {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+}
+
+@media (min-width: 640px) {
+  .text-responsive-2xl {
+    font-size: var(--text-3xl);
+  }
+}
+
+.text-responsive-3xl {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+}
+
+@media (min-width: 640px) {
+  .text-responsive-3xl {
+    font-size: var(--text-4xl);
+  }
+}
+
+/* === TYPOGRAPHY COMPONENT CLASSES === */
+
+/* Article title styling */
+.article-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-extrabold);
+  line-height: var(--leading-tight);
+  color: var(--ds-text-primary);
+  margin-bottom: var(--ds-space-4);
+  text-wrap: balance;
+  letter-spacing: var(--tracking-tight);
+}
+
+@media (max-width: 640px) {
+  .article-title {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* Card title styling */
+.card-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  color: var(--ds-text-primary);
+  margin-bottom: var(--ds-space-2);
+  text-wrap: balance;
+}
+
+/* Excerpt styling */
+.excerpt {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--ds-text-secondary);
+  margin-bottom: var(--ds-space-4);
+  text-wrap: pretty;
+}
+
+/* Meta text styling */
+.meta-text {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--ds-text-tertiary);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* Lead paragraph styling */
+.lead {
+  font-size: var(--text-xl);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-relaxed);
+  color: var(--ds-text-secondary);
+  margin-bottom: var(--ds-space-6);
+  text-wrap: pretty;
+}
+
+/* === READING OPTIMIZATION UTILITIES === */
+
+/* Optimal reading width */
+.reading-width {
+  max-width: 65ch;
+}
+
+.reading-width-narrow {
+  max-width: 45ch;
+}
+
+.reading-width-wide {
+  max-width: 85ch;
+}
+
+/* Text balance and pretty utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Hyphenation utilities */
+.hyphenate {
+  hyphens: auto;
+  word-break: break-word;
+}
+
+.no-hyphenate {
+  hyphens: none;
+}
+
+/* === ACCESSIBILITY IMPROVEMENTS === */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  body {
+    font-weight: var(--font-medium);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-extrabold);
+  }
+  
+  .prose {
+    color: var(--ds-text-primary);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Large text preference */
+@media (prefers-reduced-data: reduce) {
+  /* Reduce font loading for users with data constraints */
+  html {
+    font-display: optional;
+  }
+}
+
+/* === PRINT STYLES === */
+
+@media print {
+  body {
+    font-family: var(--font-serif);
+    font-size: 12pt;
+    line-height: 1.5;
+    color: black;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    color: black;
+    page-break-after: avoid;
+  }
+  
+  .prose {
+    font-family: var(--font-serif);
+    max-width: none;
+  }
+  
+  .prose p {
+    text-align: left;
+    hyphens: auto;
+  }
+}

@@ -1,0 +1,145 @@
+/* Mobile Navigation Styles */
+
+/* Mobile Navigation Overlay */
+.mobile-nav-overlay {
+    backdrop-filter: blur(4px);
+    transition: opacity 0.3s ease;
+}
+
+/* Mobile Navigation Menu */
+#mobile-navigation {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -10px 0 25px -5px rgba(0, 0, 0, 0.1), -4px 0 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile Menu Button Animation */
+.mobile-menu-button {
+    transition: all 0.2s ease;
+}
+
+.mobile-menu-button:hover {
+    background-color: #f3f4f6;
+    transform: scale(1.05);
+}
+
+.mobile-menu-button[aria-expanded="true"] {
+    background-color: #e5e7eb;
+}
+
+/* Mobile Navigation Items */
+#mobile-navigation a {
+    transition: all 0.2s ease;
+}
+
+#mobile-navigation a:hover {
+    background-color: #f9fafb;
+    transform: translateX(4px);
+}
+
+#mobile-navigation a.bg-blue-50 {
+    border-left: 4px solid #3b82f6;
+}
+
+/* Mobile Search Input */
+#mobile-navigation input {
+    transition: all 0.2s ease;
+}
+
+#mobile-navigation input:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Category Badge Animation */
+#mobile-navigation .bg-gray-100 {
+    transition: all 0.2s ease;
+}
+
+#mobile-navigation a:hover .bg-gray-100 {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Logout Button Special Styling */
+#mobile-navigation .text-red-600:hover {
+    background-color: #fef2f2;
+}
+
+/* Register Button Special Styling */
+#mobile-navigation .bg-gradient-to-r {
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.3);
+}
+
+#mobile-navigation .bg-gradient-to-r:hover {
+    box-shadow: 0 6px 20px 0 rgba(59, 130, 246, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    #mobile-navigation {
+        width: 100vw;
+        right: 0;
+    }
+}
+
+/* Smooth scrolling for mobile navigation */
+#mobile-navigation {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar but keep functionality */
+#mobile-navigation::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+/* Focus styles for accessibility */
+#mobile-navigation a:focus,
+#mobile-navigation button:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* Animation for menu items */
+#mobile-navigation a {
+    opacity: 0;
+    animation: slideInRight 0.3s ease forwards;
+}
+
+#mobile-navigation a:nth-child(1) { animation-delay: 0.1s; }
+#mobile-navigation a:nth-child(2) { animation-delay: 0.15s; }
+#mobile-navigation a:nth-child(3) { animation-delay: 0.2s; }
+#mobile-navigation a:nth-child(4) { animation-delay: 0.25s; }
+#mobile-navigation a:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    #mobile-navigation {
+        background-color: #1f2937;
+        color: #f9fafb;
+    }
+    
+    #mobile-navigation a {
+        color: #f9fafb;
+    }
+    
+    #mobile-navigation a:hover {
+        background-color: #374151;
+    }
+    
+    .mobile-nav-overlay {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+}

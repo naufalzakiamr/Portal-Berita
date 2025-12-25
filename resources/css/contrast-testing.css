@@ -1,0 +1,299 @@
+/* Contrast Testing Utilities CSS */
+
+/* Visual testing grid for color combinations */
+.contrast-test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  background: #f5f5f5;
+}
+
+.contrast-test-item {
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  text-align: center;
+  position: relative;
+}
+
+.contrast-test-item::after {
+  content: attr(data-ratio);
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: monospace;
+}
+
+/* Test color combinations */
+.test-primary-on-white {
+  background: #ffffff;
+  color: #111827;
+}
+
+.test-secondary-on-white {
+  background: #ffffff;
+  color: #374151;
+}
+
+.test-tertiary-on-white {
+  background: #ffffff;
+  color: #6b7280;
+}
+
+.test-primary-on-light {
+  background: #f9fafb;
+  color: #111827;
+}
+
+.test-secondary-on-light {
+  background: #f9fafb;
+  color: #374151;
+}
+
+.test-link-on-white {
+  background: #ffffff;
+  color: #1d4ed8;
+}
+
+.test-white-on-primary {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.test-white-on-dark {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.test-light-on-dark {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+/* Dark mode test combinations */
+.test-dark-primary {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.test-dark-secondary {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+.test-dark-tertiary {
+  background: #374151;
+  color: #d1d5db;
+}
+
+/* Accessibility testing overlays */
+.a11y-test-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  display: none;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.a11y-test-overlay.active {
+  display: block;
+}
+
+.a11y-test-panel {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.a11y-test-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.a11y-test-results {
+  margin-top: 1rem;
+}
+
+.a11y-test-item {
+  padding: 0.5rem;
+  margin: 0.25rem 0;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.a11y-test-item.pass {
+  background: #dcfce7;
+  color: #166534;
+  border-left: 4px solid #22c55e;
+}
+
+.a11y-test-item.fail {
+  background: #fef2f2;
+  color: #dc2626;
+  border-left: 4px solid #ef4444;
+}
+
+.a11y-test-item.warn {
+  background: #fefce8;
+  color: #ca8a04;
+  border-left: 4px solid #eab308;
+}
+
+/* High contrast mode simulation */
+.simulate-high-contrast {
+  filter: contrast(200%) brightness(150%);
+}
+
+.simulate-high-contrast * {
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* Reduced motion simulation */
+.simulate-reduced-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transform: none !important;
+}
+
+/* Color blindness simulation filters */
+.simulate-protanopia {
+  filter: url('#protanopia-filter');
+}
+
+.simulate-deuteranopia {
+  filter: url('#deuteranopia-filter');
+}
+
+.simulate-tritanopia {
+  filter: url('#tritanopia-filter');
+}
+
+/* Focus testing utilities */
+.focus-test-mode :focus {
+  outline: 4px solid #ff0000 !important;
+  outline-offset: 2px !important;
+  background: rgba(255, 0, 0, 0.1) !important;
+}
+
+.focus-test-mode :focus-visible {
+  outline: 4px solid #00ff00 !important;
+  outline-offset: 2px !important;
+  background: rgba(0, 255, 0, 0.1) !important;
+}
+
+/* Screen reader testing */
+.sr-test-mode .sr-only {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.25rem 0.5rem !important;
+  margin: 0.25rem !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+  border: 2px dashed #666 !important;
+  background: #ffffcc !important;
+  color: #000 !important;
+  font-size: 12px !important;
+}
+
+/* Testing buttons */
+.contrast-test-controls {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contrast-test-btn {
+  background: #1d4ed8;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.contrast-test-btn:hover {
+  background: #1e40af;
+}
+
+.contrast-test-btn.active {
+  background: #dc2626;
+}
+
+/* Print styles for testing */
+@media print {
+  .contrast-test-grid,
+  .a11y-test-overlay,
+  .contrast-test-controls {
+    display: none !important;
+  }
+  
+  /* Ensure high contrast in print */
+  * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+  
+  a {
+    text-decoration: underline !important;
+  }
+}
+
+/* Responsive testing utilities */
+@media (max-width: 640px) {
+  .contrast-test-grid {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+  
+  .a11y-test-panel {
+    padding: 1rem;
+    margin: 1rem;
+  }
+  
+  .contrast-test-controls {
+    bottom: 0.5rem;
+    right: 0.5rem;
+  }
+  
+  .contrast-test-btn {
+    padding: 0.75rem;
+    font-size: 14px;
+  }
+}

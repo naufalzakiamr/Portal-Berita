@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Navigation Test</title>
+    <style>
+        /* Basic test styles */
+        .header-enhanced { background: #f3f4f6; padding: 1rem; }
+        .search-container { margin: 1rem 0; }
+        .search-input { padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
+        .mobile-nav { display: none; }
+        .mobile-nav.show { display: block; }
+        .category-dropdown { position: relative; }
+        .category-dropdown-menu { display: none; position: absolute; background: white; border: 1px solid #ccc; }
+        .category-dropdown.open .category-dropdown-menu { display: block; }
+    </style>
+</head>
+<body>
+    <header class="header-enhanced">
+        <div class="search-container">
+            <form class="search-form">
+                <input type="text" class="search-input" placeholder="Search...">
+            </form>
+        </div>
+        
+        <div class="category-dropdown">
+            <button class="category-button">Categories</button>
+            <div class="category-dropdown-menu">
+                <a href="#" class="category-dropdown-item">Category 1</a>
+                <a href="#" class="category-dropdown-item">Category 2</a>
+            </div>
+        </div>
+        
+        <button class="mobile-menu-button">Menu</button>
+    </header>
+    
+    <nav class="mobile-nav">
+        <button class="mobile-nav-close">Close</button>
+        <div class="mobile-nav-content">
+            <a href="#" class="mobile-nav-item">Home</a>
+            <a href="#" class="mobile-nav-item">About</a>
+        </div>
+    </nav>
+    
+    <div class="mobile-nav-overlay"></div>
+    
+    <script>
+        // Test basic functionality
+        console.log('Testing header navigation...');
+        
+        // Test if classes exist
+        const header = document.querySelector('.header-enhanced');
+        const searchInput = document.querySelector('.search-input');
+        const categoryDropdown = document.querySelector('.category-dropdown');
+        const mobileNav = document.querySelector('.mobile-nav');
+        
+        console.log('Header found:', !!header);
+        console.log('Search input found:', !!searchInput);
+        console.log('Category dropdown found:', !!categoryDropdown);
+        console.log('Mobile nav found:', !!mobileNav);
+        
+        // Test basic interactions
+        if (categoryDropdown) {
+            const button = categoryDropdown.querySelector('.category-button');
+            if (button) {
+                button.addEventListener('click', () => {
+                    categoryDropdown.classList.toggle('open');
+                    console.log('Category dropdown toggled');
+                });
+            }
+        }
+        
+        if (mobileNav) {
+            const menuButton = document.querySelector('.mobile-menu-button');
+            const closeButton = document.querySelector('.mobile-nav-close');
+            
+            if (menuButton) {
+                menuButton.addEventListener('click', () => {
+                    mobileNav.classList.add('show');
+                    console.log('Mobile nav opened');
+                });
+            }
+            
+            if (closeButton) {
+                closeButton.addEventListener('click', () => {
+                    mobileNav.classList.remove('show');
+                    console.log('Mobile nav closed');
+                });
+            }
+        }
+        
+        console.log('Header navigation test setup complete!');
+    </script>
+</body>
+</html>

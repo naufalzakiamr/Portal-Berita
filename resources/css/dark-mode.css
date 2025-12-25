@@ -1,0 +1,346 @@
+/* Dark Mode Implementation */
+
+/* Enhanced dark mode color palette */
+.dark {
+  /* Background Colors */
+  --color-bg-primary: var(--color-neutral-900);
+  --color-bg-secondary: var(--color-neutral-800);
+  --color-bg-tertiary: var(--color-neutral-700);
+  --color-bg-accent: var(--color-primary-900);
+  --color-bg-muted: var(--color-neutral-800);
+
+  /* Text Colors */
+  --color-text-primary: var(--color-neutral-100);
+  --color-text-secondary: var(--color-neutral-300);
+  --color-text-tertiary: var(--color-neutral-400);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-inverse: var(--color-neutral-900);
+
+  /* Border Colors */
+  --color-border: var(--color-neutral-700);
+  --color-border-secondary: var(--color-neutral-600);
+  --color-border-accent: var(--color-primary-700);
+  --color-border-muted: var(--color-neutral-800);
+
+  /* Interactive Colors */
+  --color-interactive-primary: var(--color-primary-500);
+  --color-interactive-primary-hover: var(--color-primary-400);
+  --color-interactive-secondary: var(--color-secondary-500);
+  --color-interactive-secondary-hover: var(--color-secondary-400);
+
+  /* Shadow adjustments for dark mode */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+  --shadow-soft: 0 2px 15px -3px rgba(0, 0, 0, 0.4), 0 10px 20px -2px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 4px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  --shadow-large: 0 10px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Dark mode component overrides */
+.dark .card {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border);
+}
+
+.dark .card:hover {
+  background-color: var(--color-bg-tertiary);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Dark mode button styles */
+.dark .btn-primary {
+  background-color: var(--color-primary-600);
+  color: white;
+}
+
+.dark .btn-primary:hover {
+  background-color: var(--color-primary-500);
+}
+
+.dark .btn-secondary {
+  background-color: var(--color-secondary-600);
+  color: white;
+}
+
+.dark .btn-secondary:hover {
+  background-color: var(--color-secondary-500);
+}
+
+.dark .btn-outline {
+  background-color: transparent;
+  color: var(--color-primary-400);
+  border-color: var(--color-primary-400);
+}
+
+.dark .btn-outline:hover {
+  background-color: var(--color-primary-600);
+  color: white;
+}
+
+/* Dark mode form elements */
+.dark .form-input {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.dark .form-input:focus {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.dark .form-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* Dark mode badge styles */
+.dark .badge {
+  background-color: var(--color-neutral-700);
+  color: var(--color-neutral-200);
+}
+
+.dark .badge-primary {
+  background-color: var(--color-primary-800);
+  color: var(--color-primary-200);
+}
+
+.dark .badge-secondary {
+  background-color: var(--color-secondary-800);
+  color: var(--color-secondary-200);
+}
+
+/* Dark mode prose styles */
+.dark .prose {
+  color: var(--color-text-primary);
+}
+
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4,
+.dark .prose h5,
+.dark .prose h6 {
+  color: var(--color-text-primary);
+}
+
+.dark .prose p:first-child {
+  color: var(--color-text-secondary);
+}
+
+.dark .prose blockquote {
+  border-left-color: var(--color-primary-500);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.dark .prose code {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-primary-400);
+}
+
+.dark .prose pre {
+  background-color: var(--color-neutral-950);
+  color: var(--color-neutral-100);
+}
+
+.dark .prose th {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.dark .prose td {
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* Dark mode link styles */
+.dark a {
+  color: var(--color-primary-400);
+}
+
+.dark a:hover {
+  color: var(--color-primary-300);
+}
+
+/* Dark mode navigation styles */
+.dark .mobile-nav {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border);
+}
+
+.dark .mobile-nav a {
+  color: var(--color-text-primary);
+}
+
+.dark .mobile-nav a:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+/* Dark mode article card enhancements */
+.dark .article-card {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border);
+}
+
+.dark .article-card:hover {
+  background-color: var(--color-bg-tertiary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-large);
+}
+
+.dark .article-card__title {
+  color: var(--color-text-primary);
+}
+
+.dark .article-card__excerpt {
+  color: var(--color-text-secondary);
+}
+
+.dark .article-card__meta {
+  color: var(--color-text-tertiary);
+}
+
+/* Dark mode header adjustments */
+.dark header {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border);
+}
+
+/* Dark mode footer adjustments */
+.dark footer {
+  background: linear-gradient(135deg, var(--color-neutral-900), var(--color-neutral-800));
+}
+
+/* Dark mode skeleton loading */
+.dark .skeleton {
+  background: linear-gradient(90deg, var(--color-neutral-800) 25%, var(--color-neutral-700) 50%, var(--color-neutral-800) 75%);
+  background-size: 200% 100%;
+}
+
+/* Dark mode image placeholders */
+.dark .image-skeleton {
+  background: linear-gradient(90deg, var(--color-neutral-800) 25%, var(--color-neutral-700) 50%, var(--color-neutral-800) 75%);
+  background-size: 200% 100%;
+}
+
+/* Dark mode focus styles */
+.dark :focus-visible {
+  outline-color: var(--color-primary-400);
+}
+
+/* Dark mode skip links */
+.dark .skip-link {
+  background-color: var(--color-primary-600);
+  color: white;
+}
+
+.dark .skip-link:focus {
+  background-color: var(--color-primary-500);
+}
+
+/* Dark mode transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Prevent flash of unstyled content */
+html.dark-loading * {
+  transition: none !important;
+}
+
+/* Dark mode toggle button styles */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-bg-accent);
+  color: var(--color-text-primary);
+  transform: scale(1.05);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(15deg);
+}
+
+/* Dark mode icon visibility */
+.theme-toggle .sun-icon {
+  display: block;
+}
+
+.theme-toggle .moon-icon {
+  display: none;
+}
+
+.dark .theme-toggle .sun-icon {
+  display: none;
+}
+
+.dark .theme-toggle .moon-icon {
+  display: block;
+}
+
+/* Mobile theme toggle adjustments */
+@media (max-width: 768px) {
+  .theme-toggle {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  
+  .theme-toggle svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .dark {
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #e5e5e5;
+    --color-bg-primary: #000000;
+    --color-bg-secondary: #1a1a1a;
+    --color-border: #666666;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .dark * {
+    transition: none !important;
+  }
+  
+  .theme-toggle svg {
+    transition: none !important;
+  }
+  
+  .theme-toggle:hover svg {
+    transform: none !important;
+  }
+}

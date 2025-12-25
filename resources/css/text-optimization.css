@@ -1,0 +1,349 @@
+/* Text Optimization - Mengatasi masalah teks terpotong dan readability */
+
+/* === TYPOGRAPHY YANG LEBIH BAIK === */
+
+/* Base typography dengan line-height yang optimal */
+.readable-text {
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #374151;
+}
+
+/* Judul yang tidak terpotong */
+.title-full {
+  display: block;
+  line-height: 1.3;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Excerpt yang lebih baik - tidak terpotong di tengah kata */
+.excerpt-smart {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+  word-break: break-word;
+  text-overflow: ellipsis;
+}
+
+/* Untuk mobile - excerpt lebih pendek */
+@media (max-width: 640px) {
+  .excerpt-smart {
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* === CARD LAYOUT YANG KONSISTEN === */
+
+/* Card dengan tinggi yang konsisten */
+.consistent-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 400px;
+}
+
+.consistent-card__image {
+  flex: 0 0 200px; /* Fixed height untuk gambar */
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.consistent-card__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  gap: 1rem;
+}
+
+.consistent-card__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  /* Maksimal 2 baris untuk judul */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.consistent-card__excerpt {
+  flex: 1;
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.5;
+  /* Maksimal 3 baris untuk excerpt */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.consistent-card__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* === RESPONSIVE TEXT SIZES === */
+
+/* Text yang menyesuaikan ukuran layar */
+.responsive-title {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.responsive-excerpt {
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  line-height: 1.5;
+}
+
+/* === LOADING STATES === */
+
+/* Skeleton loading untuk mencegah layout shift */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-title {
+  height: 1.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-text {
+  height: 1rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-text:last-child {
+  width: 60%;
+}
+
+/* === IMPROVED READABILITY === */
+
+/* Kontras yang lebih baik */
+.high-contrast {
+  color: #111827;
+  background: #ffffff;
+}
+
+.medium-contrast {
+  color: #374151;
+  background: #f9fafb;
+}
+
+.low-contrast {
+  color: #6b7280;
+  background: #f3f4f6;
+}
+
+/* Spacing yang konsisten */
+.content-spacing > * + * {
+  margin-top: 1rem;
+}
+
+.tight-spacing > * + * {
+  margin-top: 0.5rem;
+}
+
+.loose-spacing > * + * {
+  margin-top: 1.5rem;
+}
+
+/* === FOCUS STATES === */
+
+/* Focus yang lebih jelas untuk accessibility */
+.focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* === TRUNCATION UTILITIES === */
+
+/* Truncate dengan tooltip */
+.truncate-tooltip {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.truncate-tooltip:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  white-space: normal;
+  z-index: 10;
+  max-width: 200px;
+  word-wrap: break-word;
+}
+
+/* === GRID IMPROVEMENTS === */
+
+/* Grid yang tidak pecah layout */
+.stable-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .stable-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* === CONTENT OVERFLOW HANDLING === */
+
+/* Handling untuk konten yang panjang */
+.content-container {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Untuk tabel yang responsive */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 600px;
+  width: 100%;
+}
+
+/* === PRINT STYLES === */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-full {
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  
+  .consistent-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* === DARK MODE SUPPORT === */
+
+@media (prefers-color-scheme: dark) {
+  .readable-text {
+    color: #e5e7eb;
+  }
+  
+  .high-contrast {
+    color: #f9fafb;
+    background: #111827;
+  }
+  
+  .medium-contrast {
+    color: #d1d5db;
+    background: #1f2937;
+  }
+  
+  .low-contrast {
+    color: #9ca3af;
+    background: #374151;
+  }
+  
+  .skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200% 100%;
+  }
+}
+
+/* === ACCESSIBILITY IMPROVEMENTS === */
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: #f0f0f0;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .consistent-card {
+    border: 2px solid #000;
+  }
+  
+  .consistent-card__title a {
+    color: #000;
+    text-decoration: underline;
+  }
+  
+  .consistent-card__excerpt {
+    color: #333;
+  }
+}
+
+/* === MOBILE OPTIMIZATIONS === */
+
+@media (max-width: 640px) {
+  .consistent-card {
+    min-height: 350px;
+  }
+  
+  .consistent-card__image {
+    flex: 0 0 160px;
+  }
+  
+  .consistent-card__content {
+    padding: 1rem;
+  }
+  
+  .consistent-card__title {
+    font-size: 1rem;
+  }
+  
+  .consistent-card__excerpt {
+    font-size: 0.8125rem;
+    -webkit-line-clamp: 2;
+  }
+}
